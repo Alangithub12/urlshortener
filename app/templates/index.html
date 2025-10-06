@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Сократите вашу ссылку</h1>
+
+    <form method="POST" class="d-flex flex-column align-items-center">
+        <input type="text" name="url" placeholder="Вставьте вашу ссылку..." class="form-control mb-3" required>
+        <button type="submit" class="btn btn-primary btn-lg w-50 d-flex align-items-center justify-content-center">
+            <i class="bi bi-link-45deg me-2"></i> Сократить
+        </button>
+    </form>
+
+    {% if short_url %}
+    <div class="card mt-4 p-3">
+        <p>Ваша короткая ссылка:</p>
+        <div class="d-flex align-items-center justify-content-between">
+            <a href="{{ short_url }}" target="_blank" class="short-link">{{ short_url }}</a>
+            <button class="btn btn-outline-light btn-sm" onclick="copyToClipboard('#short_url')">
+                <i class="bi bi-clipboard"></i> Копировать
+            </button>
+        </div>
+        <span id="short_url" style="display:none;">{{ short_url }}</span>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

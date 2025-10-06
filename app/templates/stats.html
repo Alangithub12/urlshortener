@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm p-4 animate__animated animate__fadeInUp">
+      <h2 class="mb-3"><i class="bi bi-bar-chart"></i> Статистика</h2>
+
+      <ul class="list-group mb-3">
+        <li class="list-group-item"><strong>Короткая ссылка:</strong> <a href="{{ short_url }}" target="_blank">{{ short_url }}</a></li>
+        <li class="list-group-item"><strong>Оригинальная ссылка:</strong> <a href="{{ link.original_url }}" target="_blank">{{ link.original_url }}</a></li>
+        <li class="list-group-item"><strong>Создана:</strong> {{ link.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</li>
+        <li class="list-group-item"><strong>Кликов:</strong> {{ link.clicks }}</li>
+        <li class="list-group-item"><strong>Последний доступ:</strong> {{ link.last_accessed.strftime('%Y-%m-%d %H:%M:%S') if link.last_accessed else '—' }}</li>
+      </ul>
+
+      <div class="d-flex gap-2">
+        <a class="btn btn-primary flex-fill" href="{{ url_for('redirect_short', short_code=link.short_code) }}" target="_blank">
+          <i class="bi bi-box-arrow-up-right"></i> Проверить редирект
+        </a>
+        <a class="btn btn-secondary flex-fill" href="{{ url_for('index') }}">
+          <i class="bi bi-plus-circle"></i> Новая ссылка
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
